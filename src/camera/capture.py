@@ -1,12 +1,12 @@
 import cv2
 
 
-def get_camera():
+def get_camera(source=1):  # change if needed
 
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(source)
 
     if not cap.isOpened():
-        raise Exception("Camera not accessible")
+        raise Exception("DroidCam not accessible")
 
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
